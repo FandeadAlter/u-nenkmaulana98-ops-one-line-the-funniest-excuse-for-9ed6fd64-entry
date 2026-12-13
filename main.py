@@ -7,8 +7,15 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Return ``line`` unchanged, asserting it is a single non-empty line."""
+    assert line.strip(), "excuse must not be empty"
+    assert "\n" not in line, "excuse must be exactly one line"
+    return line
+
+
 def main() -> None:
-    print(LINE)
+    print(validate(LINE))
 
 
 if __name__ == "__main__":
